@@ -1,0 +1,28 @@
+# Integración continua con Travis CI: valida el código Python y
+# construye los contenedores del proyecto en cada push a main.
+language: python
+
+python:
+  - "3.11"
+
+dist: jammy
+
+services:
+  - docker
+
+branches:
+  only:
+    - main
+
+install:
+  - pip install -r requirements.txt
+
+script:
+  - python -m py_compile app.py
+  - docker compose up --build -d
+  - timeout 150 bash -c 'until curl -fsS http://localhost:5000 > /dev/null; do echo "esperando..."; sleep 5; done'
+
+after_script:
+  - docker compose ps
+  - docker compose logs web db
+  - docker compose down -v

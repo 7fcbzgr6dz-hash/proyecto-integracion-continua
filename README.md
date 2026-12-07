@@ -1,5 +1,8 @@
 # Proyecto Integración Continua
 
+[![GitHub Actions](https://github.com/AldairManchego/proyecto-integracion-continua/actions/workflows/ci.yml/badge.svg)](https://github.com/AldairManchego/proyecto-integracion-continua/actions/workflows/ci.yml)
+[![Travis CI](https://travis-ci.com/AldairManchego/proyecto-integracion-continua.svg?branch=main)](https://travis-ci.com/AldairManchego/proyecto-integracion-continua)
+
 ## Objetivo
 
 Desplegar una aplicación web hecha con Python y Flask junto a una base de datos MySQL, usando Docker Compose para construir, iniciar y conectar ambos contenedores.
@@ -41,12 +44,34 @@ Para eliminar también los datos de MySQL:
 docker compose down -v
 ```
 
+## Integración continua
+
+El proyecto está configurado con dos proveedores de integración continua que ejecutan las mismas verificaciones en cada `push` y `pull request` a `main`:
+
+1. **Validación de Python**: instala `requirements.txt` con Python 3.11 y comprueba la sintaxis de `app.py`.
+2. **Construcción Docker**: ejecuta `docker compose up --build -d`, espera a que la aplicación responda en `http://localhost:5000`, muestra las evidencias (`docker compose ps` y `docker compose logs`) y detiene los servicios con `docker compose down -v`.
+
+### GitHub Actions
+
+- **Flujo**: `.github/workflows/ci.yml`.
+- **Activación**: se ejecuta automáticamente al hacer `push` o abrir un `pull request` contra `main`; no requiere configuración adicional fuera del repositorio.
+- **Verificación**: pestaña *Actions* del repositorio en GitHub.
+
+### Travis CI
+
+- **Configuración**: `.travis.yml`.
+- **Activación**: en [app.travis-ci.com](https://app.travis-ci.com) se importa el repositorio `AldairManchego/proyecto-integracion-continua` y se activa el interruptor *Build pushed commits*. A partir de ese momento, cada `push` a `main` dispara un build.
+- **Verificación**: panel del repositorio en Travis CI.
+
+> Nota: si Travis no arranca el build, revisa que el archivo `.travis.yml` esté en la rama `main` y que el repositorio esté habilitado en la cuenta de Travis CI.
+
 ## Evidencias para la entrega
 
 1. Captura de la salida de `docker compose ps` donde se vean los servicios `web` y `db` activos.
 2. Captura del navegador en `http://localhost:5000` con los mensajes y la IP resuelta.
 3. Captura de `docker compose logs web db` como evidencia del inicio de ambos servicios.
 4. Captura de la sección de redes o del comando `docker network ls` que muestre la red creada por Compose.
+5. Captura del build exitoso en GitHub Actions (pestaña *Actions*) y de Travis CI.
 
 ## Archivos del proyecto
 
@@ -55,6 +80,8 @@ docker compose down -v
 - `Dockerfile`: construcción de la imagen web.
 - `docker-compose.yml`: servicios, puertos, healthcheck y volumen.
 - `.gitignore`: archivos locales excluidos de Git.
+- `.github/workflows/ci.yml`: flujo de GitHub Actions.
+- `.travis.yml`: configuración de Travis CI.
 
 ## Nota de seguridad
 
