@@ -63,7 +63,7 @@ El proyecto está configurado con dos proveedores de integración continua que e
 - **Activación**: en [app.travis-ci.com](https://app.travis-ci.com) se importa el repositorio `AldairManchego/proyecto-integracion-continua` y se activa el interruptor *Build pushed commits*. A partir de ese momento, cada `push` a `main` dispara un build.
 - **Verificación**: panel del repositorio en Travis CI.
 
-> Nota: si Travis no arranca el build, revisa que el archivo `.travis.yml` esté en la rama `main` y que el repositorio esté habilitado en la cuenta de Travis CI.
+> Nota: Travis CI sí recibe el push y valida el `.travis.yml`, pero solo ejecuta el build si la cuenta tiene un plan activo. En este proyecto el build quedó rechazado con el mensaje `Owner AldairManchego is not on a new pricing` (la cuenta de prueba no tiene plan ni créditos asignados), por lo que la validación completa de cada push queda a cargo de GitHub Actions.
 
 ## Evidencias para la entrega
 
