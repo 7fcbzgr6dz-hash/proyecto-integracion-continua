@@ -106,7 +106,7 @@ def inicio():
             <p>🌐 Aplicación Web: ✅ Activa</p>
             <p>🗄️ Base de Datos: {estado_db}</p>
             <p>📍 IP Base de Datos: {ip_db}</p>
-            <p>PRUEBA DE VALIDACION PARA EL VIDEO DE ENTREGA</p>
+            <p>PRUEBA MODIFICACIÓN VIDEO</p>
 
         </div>
 
