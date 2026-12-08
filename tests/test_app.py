@@ -31,9 +31,11 @@ def test_pagina_principal_responde(client):
 def test_crear_producto_correctamente(client):
     """Comprueba que un producto se registra correctamente."""
 
-    with patch("app.get_db_connection") as mock_db:
+    with patch("app.socket.gethostbyname", return_value="127.0.0.1"), patch("app.get_db_connection") as mock_db:
         mock_connection = mock_db.return_value
         mock_cursor = mock_connection.cursor.return_value
+
+        mock_cursor.fetchall.return_value = []
 
         response = client.post(
             "/productos/nuevo",
